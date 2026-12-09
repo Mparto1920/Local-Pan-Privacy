@@ -1,0 +1,62 @@
+% ---------------------------------------------------------------------------
+% figures.tex -- TikZ/pgfplots sources for the figures (input from main.tex)
+% ---------------------------------------------------------------------------
+
+% ---------- Figure 1: conceptual pipeline ----------
+\newcommand{\FigPipeline}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3pt, minimum height=11mm, text width=22mm},
+  arr/.style={-{Latex[length=2mm]}, thick}]
+  \node[box] (dom) {privacy domain\\ $\mathcal X$};
+  \node[box, right=2.5mm of dom] (geo) {static geometry\\ $a(\sigma)\in\varepsilon K_{\mathcal X}^{\circ}$\\ \scriptsize (Thm.~\ref{thm:general-char})};
+  \node[box, right=2.5mm of geo] (dyn) {dynamic constraint\\ bounded LR martingales\\ \scriptsize (Thm.~\ref{thm:energy})};
+  \node[box, right=2.5mm of dyn] (cap) {energy capacity\\ $\Psi_{\mathcal X}(\varepsilon)$\\ \scriptsize (Def.~\ref{def:capacity})};
+  \node[box, right=2.5mm of cap] (con) {contraction\\ $\chi^2(Q_1\|Q_0)\le\Psi/T^2$\\ \scriptsize (Prop.~\ref{prop:capacity-identity})};
+  \node[box, right=2.5mm of con] (risk) {minimax risk\\ $\mathcal R_{\mathcal X}\gtrsim T\sqrt n/\sqrt{\Psi}$\\ \scriptsize (Thm.~\ref{thm:master})};
+  \draw[arr] (dom) -- (geo); \draw[arr] (geo) -- (dyn); \draw[arr] (dyn) -- (cap);
+  \draw[arr] (cap) -- (con); \draw[arr] (con) -- (risk);
+\end{tikzpicture}}
+
+% ---------- Figure 2: sparse-domain transition ----------
+\newcommand{\FigTransition}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\textwidth, height=0.42\textwidth,
+  xmode=log, ymode=log,
+  xlabel={sparsity $s$ (stream length $T=4096$)},
+  ylabel={rate $/\,(\sqrt{nT}/\varepsilon)$},
+  xmin=1, xmax=4096, ymin=0.7, ymax=200,
+  legend pos=north west, legend style={font=\small},
+  grid=major, grid style={gray!30},
+  xtick={1,8,64,512,4096}, xticklabels={1,8,64,512,4096},
+  ytick={1,8,64}, yticklabels={1,8,64}]
+  \addplot[blue, thick, domain=1:2048, samples=60] {x};
+  \addlegendentry{per-step RR at level $\varepsilon/(2s)$: $s$}
+  \addplot[red, thick, dashed, domain=1:4096, samples=2] {64};
+  \addlegendentry{sampling device: $\sqrt T$}
+  \addplot[black, very thick, domain=1:64, samples=40] {x};
+  \addplot[black, very thick, domain=64:4096, samples=2, forget plot] {64};
+  \addlegendentry{minimax rate $\min\{s,\sqrt T\}$ (Thm.~\ref{thm:sparse-rate})}
+  \draw[gray, dotted] (axis cs:64,0.7) -- (axis cs:64,64);
+  \node[font=\scriptsize, anchor=north west] at (axis cs:64,0.9) {$s=\sqrt T$};
+\end{axis}
+\end{tikzpicture}}
+
+% ---------- Figure 3: where the optimal mechanisms spend the budget ----------
+\newcommand{\FigAllocation}{%
+\begin{tikzpicture}[x=5.2mm, y=1mm, font=\scriptsize]
+  % row helper: \allocrow{y-offset}{label}{list of heights for 12 cells}
+  \foreach \row/\lab/\heights in {
+     0/{$\mathcal X_1$ (one-event): per-step, level $\varepsilon/2$}/{6,6,6,6,6,6,6,6,6,6,6,6},
+     1/{$\mathcal X_s$, $s=2<\sqrt T$: per-step, level $\varepsilon/(2s)$}/{3,3,3,3,3,3,3,3,3,3,3,3},
+     2/{$\mathcal X_s$, $s\ge\sqrt T$, or $\mathcal X_1\cup\{\mathbf 1\}$: one sampled step, level $\varepsilon$}/{0,0,0,0,0,0,12,0,0,0,0,0},
+     3/{$\mathcal W_w$, $w=3$ (window): strided steps, level $\varepsilon/2$}/{0,6,0,0,6,0,0,6,0,0,6,0}}{
+     \pgfmathsetmacro{\yy}{-22*\row}
+     \node[anchor=east] at (-0.6,\yy+6) {\lab};
+     \foreach \h [count=\t from 1] in \heights {
+        \draw[gray!60] (\t-1,\yy) rectangle (\t,\yy+12);
+        \ifdim \h pt > 0pt \fill[blue!60] (\t-1,\yy) rectangle (\t,\yy+\h); \fi
+     }
+  }
+  \node[anchor=north, font=\scriptsize] at (6,-66-3) {time steps $t=1,\dots,T$ ($T=12$); bar height $=$ per-step privacy level};
+\end{tikzpicture}}

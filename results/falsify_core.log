@@ -1,0 +1,27 @@
+[1] sparse-domain functional: max |brute - top-s| = 3.552713678800501e-15
+[2] per-step RR exact X_s-parameter = eta*min(2s,T): True
+[3] sparse pathwise energy bound: violations = 0  max energy/bound = 0.984
+[4] window-domain functional: max |brute - formula| = 3.552713678800501e-15
+[5] strided mechanism: one active time per window and exact parameter (2*eta when >=2 active times): True
+[6] weight-domain pathwise bound (2m<=T): trials = 10732  violations = 0  max ratio = 0.102
+[7] constants: 4e(e-1)^2/49 = 0.6552 < log2 = 0.6931 ; g-threshold (e-1)/(7e^{3/2}) = 0.0548 ; (e-1)/sqrt(threshold) = 7.342 ; times 16cosh^2(1/2)= 149.37 < 150
+[8] window pathwise energy bound ceil(T/w)(e^eps-1)^2: trials = 155637  violations = 0  max ratio = 1.0
+[9] W={0,1,T-1}, T=4: G(alternating eps/2) = 1.000 <= eps ; energy = 1.151 (= T*(e^(1/2)-1)^2-ish, grows with T)
+[9] W={0,1,T-1}, T=6: G(alternating eps/2) = 1.000 <= eps ; energy = 1.727 (= T*(e^(1/2)-1)^2-ish, grows with T)
+[9] W={0,1,T-1}, T=8: G(alternating eps/2) = 1.000 <= eps ; energy = 2.303 (= T*(e^(1/2)-1)^2-ish, grows with T)
+[9] alternating vector admissible for all tested T: True
+[10] T=4 s=1: random-search outradius 2.000 ; candidate max(1,sqrt T/s) = 2.000 ; proof upper bound sqrt(1+T/s^2) = 2.236
+[10] T=4 s=2: random-search outradius 1.000 ; candidate max(1,sqrt T/s) = 1.000 ; proof upper bound sqrt(1+T/s^2) = 1.414
+[10] T=4 s=3: random-search outradius 1.000 ; candidate max(1,sqrt T/s) = 1.000 ; proof upper bound sqrt(1+T/s^2) = 1.202
+[10] T=9 s=1: random-search outradius 3.000 ; candidate max(1,sqrt T/s) = 3.000 ; proof upper bound sqrt(1+T/s^2) = 3.162
+[10] T=9 s=2: random-search outradius 1.414 ; candidate max(1,sqrt T/s) = 1.500 ; proof upper bound sqrt(1+T/s^2) = 1.803
+[10] T=9 s=3: random-search outradius 1.000 ; candidate max(1,sqrt T/s) = 1.000 ; proof upper bound sqrt(1+T/s^2) = 1.414
+[10] T=9 s=6: random-search outradius 1.000 ; candidate max(1,sqrt T/s) = 1.000 ; proof upper bound sqrt(1+T/s^2) = 1.118
+[10] T=16 s=1: random-search outradius 3.464 ; candidate max(1,sqrt T/s) = 4.000 ; proof upper bound sqrt(1+T/s^2) = 4.123
+[10] T=16 s=2: random-search outradius 1.732 ; candidate max(1,sqrt T/s) = 2.000 ; proof upper bound sqrt(1+T/s^2) = 2.236
+[10] T=16 s=3: random-search outradius 1.247 ; candidate max(1,sqrt T/s) = 1.333 ; proof upper bound sqrt(1+T/s^2) = 1.667
+[10] T=16 s=6: random-search outradius 1.000 ; candidate max(1,sqrt T/s) = 1.000 ; proof upper bound sqrt(1+T/s^2) = 1.202
+[10] T=36 s=1: random-search outradius 3.642 ; candidate max(1,sqrt T/s) = 6.000 ; proof upper bound sqrt(1+T/s^2) = 6.083
+[10] T=36 s=2: random-search outradius 2.000 ; candidate max(1,sqrt T/s) = 3.000 ; proof upper bound sqrt(1+T/s^2) = 3.162
+[10] T=36 s=3: random-search outradius 1.491 ; candidate max(1,sqrt T/s) = 2.000 ; proof upper bound sqrt(1+T/s^2) = 2.236
+[10] T=36 s=6: random-search outradius 1.000 ; candidate max(1,sqrt T/s) = 1.000 ; proof upper bound sqrt(1+T/s^2) = 1.414

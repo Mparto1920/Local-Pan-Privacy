@@ -1,0 +1,6 @@
+# Package versions of the original runs (October 2026) were not recorded.
+# The versions below (with Python 3.13.18) are those under which
+# validation/falsify_core.py was last confirmed to reproduce
+# results/falsify_core.log line for line.
+numpy==2.5.3
+scipy==1.18.1
